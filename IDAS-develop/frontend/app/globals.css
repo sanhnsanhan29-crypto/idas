@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-xl;
+  }
+  
+  .temperature-card {
+    @apply glass-effect rounded-xl p-6 card-hover;
+  }
+  
+  .status-online {
+    @apply bg-green-500/20 border-green-500/50 text-green-400;
+  }
+  
+  .status-offline {
+    @apply bg-red-500/20 border-red-500/50 text-red-400;
+  }
+  
+  .status-warning {
+    @apply bg-yellow-500/20 border-yellow-500/50 text-yellow-400;
+  }
+  
+  .primary-600 {
+    @apply bg-blue-600;
+  }
+  
+  .realtime-graph {
+    @apply relative overflow-hidden;
+  }
+  
+  .ecg-line {
+    stroke-dasharray: 5, 5;
+    animation: dash 1s linear infinite;
+  }
+  
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -10;
+    }
+  }
+  
+  .pulse-indicator {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: .5;
+    }
+  }
+}
